@@ -64,8 +64,8 @@ local function CreateFertilizerMonitor()
     inst.AnimState:SetBank("fertilizer_monitor")       -- 动画库名（和build/anim里的bank一致）
     inst.AnimState:SetBuild("fertilizer_monitor")      -- 精灵集名（对应myrock.build）
     inst.AnimState:PlayAnimation("idle")
-    -- 放大到 1.5 倍（可根据需要调整数值）
-    inst.Transform:SetScale(5, 5, 5)
+    -- 缩小
+    inst.Transform:SetScale(0.3, 0.3, 0.3)
 
     inst.entity:SetPristine()
 

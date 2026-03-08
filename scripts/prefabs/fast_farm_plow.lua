@@ -93,7 +93,7 @@ local function fn()
     inst:AddTag("farm_plow_item")
     inst:AddTag("farm_plow")
 
-    -- 放大到 1.5 倍（可根据需要调整数值）
+    -- 缩小
     inst.Transform:SetScale(0.3, 0.3, 0.3)
 
     inst.entity:SetPristine()
