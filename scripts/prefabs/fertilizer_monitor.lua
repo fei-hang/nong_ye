@@ -1,5 +1,5 @@
--- 定义全局变量（供其他脚本调用）
--- 在文件顶部定义本地变量，导出到全局
+-- 肥料监视器全局配置表
+-- 供其他脚本调用
 FERTILIZER_MONITOR = {
     is_active = false,
     target_tile = nil,
@@ -8,9 +8,11 @@ FERTILIZER_MONITOR = {
 }
 
 local assets = {
+    -- 肥料监视器图集
     Asset("ATLAS", "images/inventoryimages/fertilizer_monitor.xml"),
+    -- 肥料监视器贴图
     Asset("IMAGE", "images/inventoryimages/fertilizer_monitor.tex"),
-
+    -- 肥料监视器动画
     Asset("ANIM", "anim/fertilizer_monitor.zip"),
 }
 
@@ -26,9 +28,12 @@ function GetTileNutrients(x, z)
         
         if compost then
             return {
-                compost = compost or 0,      -- 堆肥 (Compost)
-                growth_formula = growth_formula or 0, -- 生长配方 (Growth Formula)
-                manure = manure or 0        -- 粪便 (Manure)
+                -- 堆肥 (Compost)
+                compost = compost or 0,
+                -- 生长配方 (Growth Formula)
+                growth_formula = growth_formula or 0,
+                -- 粪便 (Manure)
+                manure = manure or 0
             }
         end
     end
@@ -37,9 +42,11 @@ function GetTileNutrients(x, z)
 end
 
 local function onspellcast(inst, target, pos, doer)
-    -- 施法时让角色说话
+    -- 获取角色位置
     local x, y, z = doer.Transform:GetWorldPosition()
+    -- 获取该位置的肥料数据
     local fert_data = GetTileNutrients(x, z)
+    -- 施法时让角色说话显示肥料值
     if doer.components.talker and fert_data then
         doer.components.talker:Say(string.format("肥料值：催长剂:%d 堆肥:%d 粪肥:%d", fert_data.growth_formula, fert_data.compost, fert_data.manure), 4)
     end
@@ -56,13 +63,11 @@ local function CreateFertilizerMonitor()
     inst.entity:AddNetwork()
 
     MakeInventoryPhysics(inst)
-    -- 设置物品栏贴图
-    -- inst:AddTag("farm_plow_item")
-    -- inst:AddTag("farm_plow")
 
-    -- 关键：设置地面显示的动画和精灵集
-    inst.AnimState:SetBank("fertilizer_monitor")       -- 动画库名（和build/anim里的bank一致）
-    inst.AnimState:SetBuild("fertilizer_monitor")      -- 精灵集名（对应myrock.build）
+    -- 动画库名（和 build/anim 里的 bank 一致）
+    -- 精灵集名（对应 myrock.build）
+    inst.AnimState:SetBank("fertilizer_monitor")
+    inst.AnimState:SetBuild("fertilizer_monitor")
     inst.AnimState:PlayAnimation("idle")
     -- 缩小
     inst.Transform:SetScale(0.3, 0.3, 0.3)
@@ -92,9 +97,12 @@ end
 
 
 return Prefab("fertilizer_monitor", CreateFertilizerMonitor, assets, {
-    "farm_soil_debris",    -- 农田杂物
-    "farm_soil",           -- 农田地皮效果
-    "dig_up_soil",         -- 挖掘土壤特效
+    -- 农田杂物
+    -- 农田地皮效果
+    -- 挖掘土壤特效
+    "farm_soil_debris",
+    "farm_soil",
+    "dig_up_soil",
 })
 
 

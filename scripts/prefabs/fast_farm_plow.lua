@@ -4,20 +4,26 @@ local assets = {
     Asset("ATLAS", "images/inventoryimages/fast_farm_plow.xml"),
 }
 
+-- 农田杂物
+-- 农田地皮效果
+-- 挖掘土壤特效
 local prefabs = {
-    "farm_soil_debris",    -- 农田杂物
-    "farm_soil",           -- 农田地皮效果
-    "dig_up_soil",         -- 挖掘土壤特效
+    "farm_soil_debris",
+    "farm_soil",
+    "dig_up_soil",
 }
 
 -- 开垦单个地皮的函数
 local function PlowSingleTile(inst, pt)
+    -- 获取地皮中心点坐标
     local cx, cy, cz = TheWorld.Map:GetTileCenterPoint(pt:Get())
 
+    -- 生成耕地机预制体
     local obj = SpawnPrefab("farm_plow")
-	obj.Transform:SetPosition(cx, cy, cz)
+    -- 设置耕地机位置
+    obj.Transform:SetPosition(cx, cy, cz)
 
-	    -- 消耗耐久度（如果有）
+    -- 消耗耐久度（如果有）
     if inst.components.finiteuses then
         inst.components.finiteuses:Use(1)
     end
@@ -35,21 +41,29 @@ local function OnUse(inst, doer, target, pos)
         inst.components.finiteuses:Use(1)
     end
     
-    -- 计算4格位置（十字形：上、下、左、右）
+    -- 计算 9 格位置（3x3 区域）
     local positions = {
-        pos,                                    -- 中心
-        pos + Vector3(0, 0, 4),                                    -- 中心
-        pos + Vector3(0, 0, -4),                                    -- 中心
+        -- 中心位置
+        pos,
+        -- 后方（4 个单位=1 格地皮）
+        pos + Vector3(0, 0, 4),
+        -- 前方
+        pos + Vector3(0, 0, -4),
 
-        pos + Vector3(4, 0, 0),                 -- 右（4个单位=1格地皮）
-        pos + Vector3(-4, 0, 0),                -- 左
+        -- 右侧
+        pos + Vector3(4, 0, 0),
+        -- 左侧
+        pos + Vector3(-4, 0, 0),
 
-        pos + Vector3(4, 0, 4),                 -- 
-        pos + Vector3(-4, 0, 4),                 -- 
+        -- 右后
+        pos + Vector3(4, 0, 4),
+        -- 左后
+        pos + Vector3(-4, 0, 4),
 
-        pos + Vector3(4, 0, -4), 
-        pos + Vector3(-4, 0, -4), 
-
+        -- 右前
+        pos + Vector3(4, 0, -4),
+        -- 左前
+        pos + Vector3(-4, 0, -4),
     }
     
     local plowed_count = 0
@@ -64,8 +78,8 @@ local function OnUse(inst, doer, target, pos)
         inst.SoundEmitter:PlaySound("dontstarve/wilson/use_gem")
     end
     
-    -- 如果全部开垦完成，移除物品（一次性使用）
-    -- 如果想做成多次使用，注释掉下面这行并启用finiteuses组件
+    -- 移除物品（一次性使用）
+    -- 如果想做成多次使用，注释掉下面这行并启用 finiteuses 组件
     inst:Remove()
     
     return true
