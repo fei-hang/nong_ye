@@ -98,14 +98,14 @@ local function fn()
     -- 设置物理（可放在地上）
     MakeInventoryPhysics(inst)
 
-    -- 设置动画（使用原版耕地机动画）
+    -- 动画
     inst.AnimState:SetBank("fast_farm_plow")
     inst.AnimState:SetBuild("fast_farm_plow")
     inst.AnimState:PlayAnimation("idle")
 
     -- 设置物品栏贴图
-    inst:AddTag("farm_plow_item")
-    inst:AddTag("farm_plow")
+    -- inst:AddTag("farm_plow_item")
+    -- inst:AddTag("farm_plow")
 
     -- 缩小
     inst.Transform:SetScale(0.3, 0.3, 0.3)
